@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import {
   Heart,
   Target,
@@ -11,15 +11,51 @@ import {
   MessageCircle,
   Mail,
   Phone,
-  Linkedin,
   Users2,
   Globe
 } from 'lucide-react';
 
+const principios = [
+  {
+    Icon: Heart,
+    titulo: 'Propósito',
+    texto: 'Impulsionar o sucesso de pequenas e médias empresas através do acesso facilitado ao crédito justo e ético, atuando como parceiros estratégicos no desenvolvimento econômico.'
+  },
+  {
+    Icon: Target,
+    titulo: 'Visão',
+    texto: 'Ser referência no Brasil para as PMEs no assessoramento à captação de crédito no mercado financeiro, sendo a marca mais lembrada e indicada nesse segmento.'
+  },
+  {
+    Icon: Award,
+    titulo: 'Código de Ética',
+    texto: 'Nossos princípios éticos norteiam cada decisão. Priorizamos transparência, honestidade e responsabilidade em todos os relacionamentos.'
+  }
+];
+
+const valores = [
+  { Icon: CheckCircle, titulo: 'Integridade e Transparência', texto: 'Atuamos com total honestidade e clareza em todos os nossos processos.' },
+  { Icon: TrendingUp, titulo: 'Excelência e Qualidade', texto: 'Buscamos sempre a perfeição em tudo o que fazemos para nossos clientes.' },
+  { Icon: Briefcase, titulo: 'Inovação Responsável', texto: 'Utilizamos as melhores práticas e tecnologias de forma ética e sustentável.' },
+  { Icon: Users, titulo: 'Respeito e Valorização', texto: 'Cada pessoa é única e merece tratamento digno e respeitoso.' },
+  { Icon: Handshake, titulo: 'Responsabilidade Social', texto: 'Contribuímos ativamente para o desenvolvimento da sociedade.' },
+  { Icon: Users2, titulo: 'Colaboração e Parceria', texto: 'Construímos relacionamentos sólidos e duradouros com nossos parceiros.' }
+];
+
+const canais = [
+  { Icon: Globe, titulo: 'NetWork de Mercado', texto: 'Conexões estratégicas' },
+  { Icon: Users2, titulo: 'Mídias Sociais', texto: 'Conteúdo e engajamento' },
+  { Icon: MessageCircle, titulo: 'Google Ads', texto: 'Publicidade direcionada' },
+  { Icon: Mail, titulo: 'E-mail Marketing', texto: 'Campanhas segmentadas' },
+  { Icon: MessageCircle, titulo: 'WhatsApp Marketing', texto: 'Atendimento direto' },
+  { Icon: Briefcase, titulo: 'Associações de Classe', texto: 'Parcerias setoriais' },
+  { Icon: Award, titulo: 'Influenciadores', texto: 'Especialistas financeiros' },
+  { Icon: Phone, titulo: 'Telefone', texto: 'Contato direto' }
+];
+
 const QuemSomos = () => {
-  const handleFinanceTagHover = useCallback((e) => {
-    const financeTag = e.currentTarget;
-    const square = financeTag.querySelector('.square');
+  const handleFinanceTagHover = (e) => {
+    const square = e.currentTarget.querySelector('.square');
 
     if (!square || square.classList.contains('run') || square.classList.contains('filled')) {
       return;
@@ -32,11 +68,10 @@ const QuemSomos = () => {
       setTimeout(() => {
         window.location.href = '/contato';
       }, 0);
-      square.removeEventListener('animationend', handleAnimationEnd);
     };
 
     square.addEventListener('animationend', handleAnimationEnd, { once: true });
-  }, []);
+  };
 
   return (
     <div className="overflow-hidden bg-white">
@@ -89,38 +124,17 @@ const QuemSomos = () => {
             </p>
           </div>
           <div className="grid lg:grid-cols-3 gap-8">
-            {/* PROPÓSITO */}
-            <div className="bg-white rounded-2xl p-10 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-[var(--b4-saffron)]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Heart className="h-8 w-8" style={{ color: 'var(--b4-saffron)' }} />
+            {principios.map(({ Icon, titulo, texto }) => (
+              <div key={titulo} className="bg-white rounded-2xl p-10 shadow-sm hover:shadow-lg transition-shadow">
+                <div className="w-16 h-16 bg-[var(--b4-saffron)]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Icon className="h-8 w-8" style={{ color: 'var(--b4-saffron)' }} />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-center" style={{ color: 'var(--b4-saffron)' }}>{titulo}</h3>
+                <p className="leading-relaxed text-center" style={{ color: 'var(--b4-gray)' }}>
+                  {texto}
+                </p>
               </div>
-              <h3 className="text-2xl font-bold mb-4 text-center" style={{ color: 'var(--b4-saffron)' }}>Propósito</h3>
-              <p className="leading-relaxed text-center" style={{ color: 'var(--b4-gray)' }}>
-                Impulsionar o sucesso de pequenas e médias empresas através do acesso facilitado ao crédito justo e ético, atuando como parceiros estratégicos no desenvolvimento econômico.
-              </p>
-            </div>
-
-            {/* VISÃO */}
-            <div className="bg-white rounded-2xl p-10 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-[var(--b4-saffron)]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Target className="h-8 w-8" style={{ color: 'var(--b4-saffron)' }} />
-              </div>
-              <h3 className="text-2xl font-bold mb-4 text-center" style={{ color: 'var(--b4-saffron)' }}>Visão</h3>
-              <p className="leading-relaxed text-center" style={{ color: 'var(--b4-gray)' }}>
-                Ser referência no Brasil para as PMEs no assessoramento à captação de crédito no mercado financeiro, sendo a marca mais lembrada e indicada nesse segmento.
-              </p>
-            </div>
-
-            {/* CÓDIGO DE ÉTICA */}
-            <div className="bg-white rounded-2xl p-10 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-[var(--b4-saffron)]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Award className="h-8 w-8" style={{ color: 'var(--b4-saffron)' }} />
-              </div>
-              <h3 className="text-2xl font-bold mb-4 text-center" style={{ color: 'var(--b4-saffron)' }}>Código de Ética</h3>
-              <p className="leading-relaxed text-center" style={{ color: 'var(--b4-gray)' }}>
-                Nossos princípios éticos norteiam cada decisão. Priorizamos transparência, honestidade e responsabilidade em todos os relacionamentos.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -137,71 +151,17 @@ const QuemSomos = () => {
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Integridade */}
-            <div className="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-[var(--b4-saffron)]/10 rounded-xl flex items-center justify-center mb-4">
-                <CheckCircle className="h-7 w-7" style={{ color: 'var(--b4-saffron)' }} />
+            {valores.map(({ Icon, titulo, texto }) => (
+              <div key={titulo} className="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-[var(--b4-saffron)]/10 rounded-xl flex items-center justify-center mb-4">
+                  <Icon className="h-7 w-7" style={{ color: 'var(--b4-saffron)' }} />
+                </div>
+                <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--b4-saffron)' }}>{titulo}</h3>
+                <p className="leading-relaxed text-sm" style={{ color: 'var(--b4-gray)' }}>
+                  {texto}
+                </p>
               </div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--b4-saffron)' }}>Integridade e Transparência</h3>
-              <p className="leading-relaxed text-sm" style={{ color: 'var(--b4-gray)' }}>
-                Atuamos com total honestidade e clareza em todos os nossos processos.
-              </p>
-            </div>
-
-            {/* Excelência */}
-            <div className="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-[var(--b4-saffron)]/10 rounded-xl flex items-center justify-center mb-4">
-                <TrendingUp className="h-7 w-7" style={{ color: 'var(--b4-saffron)' }} />
-              </div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--b4-saffron)' }}>Excelência e Qualidade</h3>
-              <p className="leading-relaxed text-sm" style={{ color: 'var(--b4-gray)' }}>
-                Buscamos sempre a perfeição em tudo o que fazemos para nossos clientes.
-              </p>
-            </div>
-
-            {/* Inovação */}
-            <div className="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-[var(--b4-saffron)]/10 rounded-xl flex items-center justify-center mb-4">
-                <Briefcase className="h-7 w-7" style={{ color: 'var(--b4-saffron)' }} />
-              </div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--b4-saffron)' }}>Inovação Responsável</h3>
-              <p className="leading-relaxed text-sm" style={{ color: 'var(--b4-gray)' }}>
-                Utilizamos as melhores práticas e tecnologias de forma ética e sustentável.
-              </p>
-            </div>
-
-            {/* Respeito */}
-            <div className="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-[var(--b4-saffron)]/10 rounded-xl flex items-center justify-center mb-4">
-                <Users className="h-7 w-7" style={{ color: 'var(--b4-saffron)' }} />
-              </div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--b4-saffron)' }}>Respeito e Valorização</h3>
-              <p className="leading-relaxed text-sm" style={{ color: 'var(--b4-gray)' }}>
-                Cada pessoa é única e merece tratamento digno e respeitoso.
-              </p>
-            </div>
-
-            {/* Responsabilidade Social */}
-            <div className="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-[var(--b4-saffron)]/10 rounded-xl flex items-center justify-center mb-4">
-                <Handshake className="h-7 w-7" style={{ color: 'var(--b4-saffron)' }} />
-              </div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--b4-saffron)' }}>Responsabilidade Social</h3>
-              <p className="leading-relaxed text-sm" style={{ color: 'var(--b4-gray)' }}>
-                Contribuímos ativamente para o desenvolvimento da sociedade.
-              </p>
-            </div>
-
-            {/* Colaboração */}
-            <div className="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-[var(--b4-saffron)]/10 rounded-xl flex items-center justify-center mb-4">
-                <Users2 className="h-7 w-7" style={{ color: 'var(--b4-saffron)' }} />
-              </div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--b4-saffron)' }}>Colaboração e Parceria</h3>
-              <p className="leading-relaxed text-sm" style={{ color: 'var(--b4-gray)' }}>
-                Construímos relacionamentos sólidos e duradouros com nossos parceiros.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -292,77 +252,15 @@ const QuemSomos = () => {
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* NetWork de Mercado */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Globe className="h-7 w-7" style={{ color: 'white' }} />
+            {canais.map(({ Icon, titulo, texto }) => (
+              <div key={titulo} className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
+                <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Icon className="h-7 w-7" style={{ color: 'white' }} />
+                </div>
+                <h3 className="font-bold mb-2" style={{ color: 'white' }}>{titulo}</h3>
+                <p className="text-sm" style={{ color: '#b0b0b0' }}>{texto}</p>
               </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>NetWork de Mercado</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Conexões estratégicas</p>
-            </div>
-
-            {/* Mídias Sociais */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Users2 className="h-7 w-7" style={{ color: 'white' }} />
-              </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>Mídias Sociais</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Conteúdo e engajamento</p>
-            </div>
-
-            {/* Google Ads */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <MessageCircle className="h-7 w-7" style={{ color: 'white' }} />
-              </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>Google Ads</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Publicidade direcionada</p>
-            </div>
-
-            {/* E-mail Marketing */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Mail className="h-7 w-7" style={{ color: 'white' }} />
-              </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>E-mail Marketing</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Campanhas segmentadas</p>
-            </div>
-
-            {/* WhatsApp Marketing */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <MessageCircle className="h-7 w-7" style={{ color: 'white' }} />
-              </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>WhatsApp Marketing</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Atendimento direto</p>
-            </div>
-
-            {/* Associações de Classe */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Briefcase className="h-7 w-7" style={{ color: 'white' }} />
-              </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>Associações de Classe</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Parcerias setoriais</p>
-            </div>
-
-            {/* Influenciadores Financeiros */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Award className="h-7 w-7" style={{ color: 'white' }} />
-              </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>Influenciadores</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Especialistas financeiros</p>
-            </div>
-
-            {/* Telefone */}
-            <div className="bg-gray-700 p-8 rounded-2xl text-center shadow-sm hover:shadow-lg transition-shadow">
-              <div className="w-14 h-14 bg-[var(--b4-saffron)] rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Phone className="h-7 w-7" style={{ color: 'white' }} />
-              </div>
-              <h3 className="font-bold mb-2" style={{ color: 'white' }}>Telefone</h3>
-              <p className="text-sm" style={{ color: '#b0b0b0' }}>Contato direto</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
