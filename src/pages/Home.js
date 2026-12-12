@@ -1,51 +1,45 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { Clock, Briefcase, Network, MapPin, Users, Target, ChevronLeft, ChevronRight, Phone, TrendingUp, Zap } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Clock, Briefcase, Network, MapPin, Target, TrendingUp, Zap } from 'lucide-react';
+
+const DEFAULT_SLIDE_DURATION_MS = 6000;
+const INSIGHTS_REDIRECT_DELAY_MS = 4000;
+
+const slides = [
+  { img: '/aperto.jpg', alt: 'Profissionais com tablet', phrase: null, subtitle: { pre: 'Conectando você ao melhor ', highlight: 'crédito', post: '' }, pos: 'center', duration: 8000 },
+  { img: '/assinatura.png', alt: 'Mão assinando documento', phrase: { pre: 'Especialistas em viabilizar o seu ', highlight: 'próximo', post: ' passo' }, subtitle: null, pos: 'center', duration: 6000 },
+  { img: '/amarelo.png', alt: 'Prédio amarelo', phrase: { pre: 'Capital inteligente para impulsionar seus ', highlight: 'objetivos', post: '' }, subtitle: null, pos: 'center', duration: 6000, hasFade: true },
+];
 
 const HeroCarousel = () => {
-  const slides = useMemo(() => ([
-    { img: '/aperto.jpg', alt: 'Profissionais com tablet', phrase: null, subtitle: { pre: 'Conectando você ao melhor ', highlight: 'crédito', post: '' }, pos: 'center', duration: 8000 },
-    { img: '/assinatura.png', alt: 'Mão assinando documento', phrase: { pre: 'Especialistas em viabilizar o seu ', highlight: 'próximo', post: ' passo' }, subtitle: null, pos: 'center', duration: 6000 },
-    { img: '/amarelo.png', alt: 'Prédio amarelo', phrase: { pre: 'Capital inteligente para impulsionar seus ', highlight: 'objetivos', post: '' }, subtitle: null, pos: 'center', duration: 6000, hasFade: true },
-  ]), []);
-
   const [index, setIndex] = useState(0);
   const [hover, setHover] = useState(false);
-  const timeoutRef = useRef(null);
+  const slide = slides[index];
 
   useEffect(() => {
     if (hover) return;
-    timeoutRef.current && clearTimeout(timeoutRef.current);
-    const duration = slides[index].duration || 6000;
-    timeoutRef.current = setTimeout(() => setIndex((prev) => (prev + 1) % slides.length), duration);
-    return () => timeoutRef.current && clearTimeout(timeoutRef.current);
-  }, [index, hover, slides]);
+    const duration = slides[index].duration || DEFAULT_SLIDE_DURATION_MS;
+    const timer = setTimeout(() => setIndex((prev) => (prev + 1) % slides.length), duration);
+    return () => clearTimeout(timer);
+  }, [index, hover]);
 
   const handleFinanceTagHover = (e) => {
-    const financeTag = e.currentTarget;
-    const square = financeTag.querySelector('.square');
-    
+    const square = e.currentTarget.querySelector('.square');
+
     // Evita múltiplas animações
     if (square.classList.contains('run') || square.classList.contains('filled')) {
       return;
     }
-    
-    // 1) Começa a animação
+
     square.classList.add('run');
-    
-    // 2) Quando a animação de 1s terminar
+
+    // Ao fim da animação, preenche o quadrado e redireciona para Insights após o delay
     const handleAnimationEnd = () => {
-      // Preenche o quadrado inteiro de açafrão
       square.classList.add('filled');
-      
-      // Espera 4s (2s parado + 2s delay) e redireciona para Insights
       setTimeout(() => {
         window.location.href = '/insights';
-      }, 4000);
-      
-      square.removeEventListener('animationend', handleAnimationEnd);
+      }, INSIGHTS_REDIRECT_DELAY_MS);
     };
-    
+
     square.addEventListener('animationend', handleAnimationEnd, { once: true });
   };
 
@@ -55,7 +49,7 @@ const HeroCarousel = () => {
         {slides.map((s, i) => (
           <div key={i} className={`absolute inset-0 transition-opacity duration-700 ease-out ${i === index ? 'opacity-100' : 'opacity-0'}`} aria-hidden={i !== index}>
             <div className="w-full h-full relative">
-              <img src={s.img} alt={s.alt} className={`w-full h-full object-cover`} style={{ objectPosition: s.pos }} />
+              <img src={s.img} alt={s.alt} className="w-full h-full object-cover" style={{ objectPosition: s.pos }} />
               {/* Overlay escuro suave padronizado */}
               <div className="absolute inset-0 bg-black/30" />
             </div>
@@ -65,18 +59,18 @@ const HeroCarousel = () => {
       <div className="relative z-10 h-full">
         <div className="container-custom h-full flex items-center">
           <div className="max-w-3xl">
-            {slides[index].phrase && (
-              <h1 className={`hero-readable-shadow text-white text-5xl md:text-6xl font-extrabold leading-tight mb-6 ${slides[index].hasFade ? 'fade-in-up' : ''}`}>
-                <span className="text-white">{slides[index].phrase.pre}</span>
-                <span className="text-[var(--b4-saffron)]">{slides[index].phrase.highlight}</span>
-                <span className="text-white">{slides[index].phrase.post}</span>
+            {slide.phrase && (
+              <h1 className={`hero-readable-shadow text-white text-5xl md:text-6xl font-extrabold leading-tight mb-6 ${slide.hasFade ? 'fade-in-up' : ''}`}>
+                <span className="text-white">{slide.phrase.pre}</span>
+                <span className="text-[var(--b4-saffron)]">{slide.phrase.highlight}</span>
+                <span className="text-white">{slide.phrase.post}</span>
               </h1>
             )}
-            {slides[index].subtitle && (
+            {slide.subtitle && (
               <p className="hero-readable-shadow text-white/90 text-5xl md:text-6xl font-extrabold mb-8 fade-in-up">
-                <span className="text-white">{slides[index].subtitle.pre}</span>
-                <span className="text-[var(--b4-saffron)]">{slides[index].subtitle.highlight}</span>
-                <span className="text-white">{slides[index].subtitle.post}</span>
+                <span className="text-white">{slide.subtitle.pre}</span>
+                <span className="text-[var(--b4-saffron)]">{slide.subtitle.highlight}</span>
+                <span className="text-white">{slide.subtitle.post}</span>
               </p>
             )}
             {/* Finance Tag - novo botão com animação */}

@@ -1,6 +1,23 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, Phone, Mail, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
+
+const services = [
+  { name: 'Home Equity', path: '/servicos/home-equity' },
+  { name: 'Capital de Giro', path: '/servicos/capital-giro' },
+  { name: 'FINEP', path: '/servicos/finep' },
+  { name: 'BNDES', path: '/servicos/bndes' },
+  { name: 'Consórcio', path: '/servicos/consorcio' },
+  { name: 'Câmbio', path: '/servicos/cambio' },
+  { name: 'Capital de Investimento', path: '/servicos/capital-investimento' },
+];
+
+const SERVICES_CLOSE_DELAY_MS = 250;
+
+const navLinkClass = (isActive) =>
+  `text-[#838383] hover:text-[var(--b4-saffron)] text-[17px] font-semibold tracking-wide ${isActive ? 'nav-link-active' : ''}`;
+
+const socialLinkClass = 'transition-transform hover:-translate-y-0.5';
 
 const Layout = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -8,25 +25,21 @@ const Layout = ({ children }) => {
   const closeTimerRef = useRef(null);
   const location = useLocation();
 
-  const services = [
-    { name: 'Home Equity', path: '/servicos/home-equity' },
-    { name: 'Capital de Giro', path: '/servicos/capital-giro' },
-    { name: 'FINEP', path: '/servicos/finep' },
-    { name: 'BNDES', path: '/servicos/bndes' },
-    { name: 'Consórcio', path: '/servicos/consorcio' },
-    { name: 'Câmbio', path: '/servicos/cambio' },
-    { name: 'Capital de Investimento', path: '/servicos/capital-investimento' },
-  ];
-
   const isActivePath = (path) => location.pathname === path;
-  const isActiveService = () => services.some(service => location.pathname === service.path);
+  const isActiveService = services.some((service) => isActivePath(service.path));
 
-  const linkBase = 'text-[#838383] hover:text-[var(--b4-saffron)]';
+  const openServices = () => {
+    clearTimeout(closeTimerRef.current);
+    setIsServicesOpen(true);
+  };
+  const scheduleCloseServices = () => {
+    closeTimerRef.current = setTimeout(() => setIsServicesOpen(false), SERVICES_CLOSE_DELAY_MS);
+  };
 
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className={`fixed w-full top-0 z-50 bg-white shadow-md header-bar`}>
+      <header className="fixed w-full top-0 z-50 bg-white shadow-md header-bar">
         <div className="container-custom">
           <div className="flex items-center justify-between h-[200px]">
             {/* Logo à esquerda (250px) */}
@@ -43,17 +56,15 @@ const Layout = ({ children }) => {
             {/* Navegação central */}
             <div className="hidden lg:flex flex-1 justify-center -ml-[10px]">
               <nav className="flex items-center space-x-12">
-                <Link to="/" className={`${linkBase} text-[17px] font-semibold tracking-wide ${isActivePath('/') ? 'nav-link-active' : ''}`}>Início</Link>
-                <Link to="/quem-somos" className={`${linkBase} text-[17px] font-semibold tracking-wide ${isActivePath('/quem-somos') ? 'nav-link-active' : ''}`}>Quem Somos</Link>
-                <div className="relative"
-                     onMouseEnter={() => { clearTimeout(closeTimerRef.current); setIsServicesOpen(true); }}
-                     onMouseLeave={() => { closeTimerRef.current = setTimeout(() => setIsServicesOpen(false), 250); }}>
-                  <button onClick={() => setIsServicesOpen((v) => !v)} className={`flex items-center ${linkBase} text-[17px] font-semibold tracking-wide ${isActiveService() ? 'nav-link-active' : ''}`}>
+                <Link to="/" className={navLinkClass(isActivePath('/'))}>Início</Link>
+                <Link to="/quem-somos" className={navLinkClass(isActivePath('/quem-somos'))}>Quem Somos</Link>
+                <div className="relative" onMouseEnter={openServices} onMouseLeave={scheduleCloseServices}>
+                  <button onClick={() => setIsServicesOpen((v) => !v)} className={`flex items-center ${navLinkClass(isActiveService)}`}>
                     Serviços <ChevronDown className="ml-1 h-4 w-4" />
                   </button>
                   {isServicesOpen && (
-                    <div onMouseEnter={() => { clearTimeout(closeTimerRef.current); setIsServicesOpen(true); }}
-                         onMouseLeave={() => { closeTimerRef.current = setTimeout(() => setIsServicesOpen(false), 250); }}
+                    <div onMouseEnter={openServices}
+                         onMouseLeave={scheduleCloseServices}
                          className="absolute top-full left-0 mt-2 w-64 bg-white border border-gray-200 rounded-lg shadow-xl">
                       <div className="py-2">
                         {services.map((service) => (
@@ -65,21 +76,20 @@ const Layout = ({ children }) => {
                     </div>
                   )}
                 </div>
-                <Link to="/insights" className={`${linkBase} text-[17px] font-semibold tracking-wide ${isActivePath('/insights') ? 'nav-link-active' : ''}`}>Insights</Link>
-                <Link to="/contato" className={`${linkBase} text-[17px] font-semibold tracking-wide ${isActivePath('/contato') ? 'nav-link-active' : ''}`}>Contato</Link>
+                <Link to="/insights" className={navLinkClass(isActivePath('/insights'))}>Insights</Link>
+                <Link to="/contato" className={navLinkClass(isActivePath('/contato'))}>Contato</Link>
               </nav>
             </div>
 
             {/* Redes sociais à direita (2x2), açafrão e menores */}
             <div className="flex items-center gap-4 pr-[59px]">
               <div className="hidden lg:grid grid-cols-2 gap-2 text-[var(--b4-saffron)]">
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="transition-transform hover:-translate-y-0.5"><Instagram size={20} /></a>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition-transform hover:-translate-y-0.5"><Linkedin size={20} /></a>
-                {/* Ícone YouTube */}
-                <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube" className="transition-transform hover:-translate-y-0.5"><Youtube size={20} /></a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className="transition-transform hover:-translate-y-0.5"><Facebook size={20} /></a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className={socialLinkClass}><Instagram size={20} /></a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className={socialLinkClass}><Linkedin size={20} /></a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube" className={socialLinkClass}><Youtube size={20} /></a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className={socialLinkClass}><Facebook size={20} /></a>
               </div>
-              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={`lg:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100`}>
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100">
                 {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
             </div>
